@@ -12,6 +12,11 @@ const shape = z.looseObject({
   // Unset on installs from before the choose-apps action: upstream's seed decides, as it always did
   enabledApps: z.array(z.string()).optional().catch(undefined),
   organizerEmailExemptDomains: z.array(z.string()).catch([]),
+  // Unset: the booking page keeps upstream's Cal.com terms line
+  bookingTerms: z
+    .object({ name: z.string(), termsUrl: z.string(), privacyUrl: z.string() })
+    .optional()
+    .catch(undefined),
   // Platform Stripe credentials for paid bookings (a disabled/enabled union,
   // mirroring the manage-stripe action). When enabled, main.ts maps value.* to
   // the NEXT_PUBLIC_STRIPE_PUBLIC_KEY / STRIPE_PRIVATE_KEY / STRIPE_CLIENT_ID /

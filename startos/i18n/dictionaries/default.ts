@@ -103,6 +103,13 @@ const dict = {
   'An organizer whose email address is at one of these domains appears with that address in calendar invites.': 78,
   'Show Organizer in Invites': 79,
   'When an event type has "Hide organizer\'s email" on, Cal.diy lists the organizer in calendar invites as no-reply@cal.com, so the organizer\'s own calendar asks them to accept their own meeting. For organizers at the domains listed here, invites carry their real address instead. Confirmation emails still hide it. Saving restarts Cal.diy.': 80,
+  // actions/bookingTerms.ts
+  'Business Name': 81,
+  'The name guests agree with.': 82,
+  'Terms Link': 83,
+  'Privacy Policy Link': 84,
+  'Set Booking Page Terms': 85,
+  "Until this is set, the booking page tells guests they agree to Cal.com's terms and privacy policy. Set it to name your business and link to your own pages instead. Saving restarts Cal.diy.": 86,
 } as const
 
 /**

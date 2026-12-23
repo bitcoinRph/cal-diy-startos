@@ -1,4 +1,5 @@
 import { T } from '@start9labs/start-sdk'
+import { bookingTermsScript } from './bookingTerms'
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 import { primaryUrl } from './primaryUrl'
@@ -175,6 +176,23 @@ exec crond -f -l 8
       },
       requires: [],
     })
+    .addOneshot('booking-terms', {
+      subcontainer: appSub,
+      exec: {
+        fn: async () =>
+          store.bookingTerms
+            ? {
+                command: ['node', '-e', bookingTermsScript],
+                env: {
+                  TERMS_NAME: store.bookingTerms.name,
+                  TERMS_URL: store.bookingTerms.termsUrl,
+                  PRIVACY_URL: store.bookingTerms.privacyUrl,
+                },
+              }
+            : null,
+      },
+      requires: [],
+    })
     .addDaemon('cal-diy', {
       subcontainer: appSub,
       exec: {
@@ -246,7 +264,7 @@ exec crond -f -l 8
           )
         },
       },
-      requires: ['postgres'],
+      requires: ['postgres', 'booking-terms'],
     })
     .addOneshot('apps', {
       subcontainer: appsSub,

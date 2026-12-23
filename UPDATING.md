@@ -23,3 +23,4 @@ curl -s "https://hub.docker.com/v2/repositories/calcom/cal.com/tags/<new-version
 
 - Update `calVersion` in `startos/manifest/index.ts` (e.g. `v6.2.0` → `v6.3.0`).
 - For major bumps, read the upstream release notes for breaking changes (especially around Prisma migrations and any newly required env vars) and update `startos/main.ts` if necessary.
+- Set **Set Booking Page Terms**, restart, and check the service log for `Booking page terms applied`. `NOT fully applied` means upstream changed the text or constants that `startos/bookingTerms.ts` looks for.

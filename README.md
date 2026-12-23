@@ -189,6 +189,16 @@ Lists the email domains whose organizers keep their real address in calendar inv
 - **Repeat safety:** idempotent; an empty list restores upstream's behavior.
 - **Scope:** an exempt organizer's address appears in the invite attached to booking emails, and the event Cal.diy writes to their connected calendar keeps its attendees. Confirmation emails still carry no Reply-To and do not show the address.
 
+### Set Booking Page Terms
+
+Names your business, and links your own pages, in the line under the booking form that otherwise reads "By proceeding, you agree to Cal.com's Terms and Privacy Policy."
+
+- **What it changes:** `bookingTerms` in `store.json`. At each start, before the application runs, the `booking-terms` oneshot rewrites that sentence and its two links in the built assets, in every language upstream ships. Upstream's own variables for this are fixed when its image is built, so setting them at run time has no effect.
+- **Cost:** seconds to save, then a restart.
+- **Repeat safety:** idempotent; the form is pre-filled with the current values.
+- **Scope:** only that sentence and its links, which the signup page shares. Other mentions of Cal.com stay, because upstream also uses that name in the ID of every calendar event.
+- **Worth knowing:** the changed scripts keep their file names, which browsers and CDNs cache for up to a year. Clear any CDN cache in front of Cal.diy after changing this. If an upstream release rewords the line, the package logs `Booking page terms NOT fully applied` and starts normally with upstream's text.
+
 ### Enable / Disable Signups
 
 Toggles open registration. The action's name and description flip to describe what running it will do.
@@ -330,6 +340,7 @@ actions:
   - manage-stripe
   - choose-apps # only-running
   - invite-organizer-domains
+  - booking-terms
   - toggle-signup
   - reset-password # only-running
 tasks:
